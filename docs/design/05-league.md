@@ -86,12 +86,10 @@ Phase pipeline: `preseason -> regularSeason -> playoffs -> awards -> draftLotter
    silently overridden. In-league they are changed through the `setMatchPhysics`
    action, whose fields are tri-state — a number sets, `null` clears, an absent key
    leaves alone — so one knob can move without the payload carrying the others.
-   The gyre3d franchise app exposes all three as the Match physics panel in
-   League settings. Note that a
-   league on either setting is outside the TDD 14 calibration bands by
-   construction — `calibrate:match` measures the specified sport on Earth, and a
-   moon league measured against those bands is reporting a FAIL for having been
-   asked for.
+   A league with non-default physics settings is outside the TDD 14 calibration
+   bands by construction — `calibrate:match` measures the specified sport on
+   Earth, and a moon league measured against those bands is reporting a FAIL for
+   having been asked for.
 
 ## Economy (abstract units)
 

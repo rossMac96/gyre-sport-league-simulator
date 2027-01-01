@@ -1,2 +1,8 @@
 import { defineConfig } from "vite";
-export default defineConfig({ base: "./", server: { fs: { allow: [".."] } }, build: { chunkSizeWarningLimit: 700, rollupOptions: { input: { franchise: "index.html", broadcast: "broadcast.html", playerlab: "playerlab.html" } } } });
+
+export default defineConfig({
+	base: "./",
+	server: { port: 5199, fs: { allow: [".."] } },
+	worker: { format: "es" },
+	build: { target: "es2022", chunkSizeWarningLimit: 1600 },
+});

@@ -76,7 +76,7 @@ and can use substantial memory; use the live API when history is unnecessary.
 
 The engine owns acceleration, braking, body spacing, routes around the central
 apparatus, reachable catches/blocks, projectile motion, wall/Keep rebounds,
-Window entry, gathering, and physical restart/gate procedures. `gyre3d-remake`
+Window entry, gathering, and physical restart/gate procedures. `gyre3d`
 supplies the arena, meshes, skeletal animation, hand placement, cameras,
 lighting, and sound. The feed is not skeletal motion capture or a finished 3D
 renderer; referee ball returns are an abstract timed transfer.
@@ -281,12 +281,12 @@ result must not be treated as current validation.
 
 ## 3D web app
 
-`gyre3d-remake` is the 3D app: a televised match, and a season to play it in.
+`gyre3d` is the 3D app: a televised match, and a season to play it in.
 
 ```
-npm --prefix gyre3d-remake install    # once
+npm --prefix gyre3d install    # once
 npm run web                           # http://localhost:5199
-npm run web:build                     # static files in gyre3d-remake/dist
+npm run web:build                     # static files in gyre3d/dist
 ```
 
 It needs WebGL 2. `npm run web -- --port 5178` selects another port.
@@ -295,10 +295,6 @@ It needs WebGL 2. `npm run web -- --port 5178` selects another port.
 - **Cosmic night.** House lights off, blacklight on, with a band: under Lights on the front page, or press L during a match.
 - **Run a club.** Starting seven, tactics, trades, draft, contracts and free agency, with your own fixtures played live by the full engine. Saves stay in the browser.
 
-Verification: `npm test`, `npm run typecheck`, `npm --prefix gyre3d-remake test`, `npm run web:build`.
+Verification: `npm test`, `npm run typecheck`, `npm --prefix gyre3d test`, `npm run web:build`.
 
-Controls, how it works, and its tools are in `gyre3d-remake/README.md`.
-
-### The earlier app
-
-`gyre3d` is the version this replaced. It is kept for reference and is no longer what `npm run web` starts; `npm run web:old` runs it, after `npm --prefix gyre3d install`.
+Controls, how it works, and its tools are in `gyre3d/README.md`.

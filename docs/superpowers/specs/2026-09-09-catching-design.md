@@ -1,11 +1,9 @@
 # The catch, read off the hands
 
 Date: 9 September 2026. Branch `spatial-movement`. Engine `src/engine/**`
-(the resolver, the execution model, the gather, the pass price, the
-snapshot) and presentation `gyre3d/` (the reach, the handover, the secure,
-the bobble, the drop, the snatch). The golden fingerprint moves, because a
-receiver's hands now behave differently; every calibration band must still
-pass at 400.
+(the resolver, the execution model, the gather, the pass price, the snapshot).
+The golden fingerprint moves, because a receiver's hands now behave differently;
+every calibration band must still pass at 400.
 
 ## 1. What is wrong
 
@@ -145,32 +143,7 @@ the loose flight it launches with the touch that spilled it, so the rig
 knows a ball that just left an athlete's hands did so against his will.
 The snapshot's `gather` already clones whole and carries `catch`.
 
-## 4. Presentation (`gyre3d`)
-
-- **The reach reads the posture ahead of time.** `contestOf` returns the
-  ball's side, height and approach bearing; `athlete.ts` turns them into
-  `PoseInput.catch` before the contact and reads the engine's own
-  `gather.catch` after it, so the two agree at the handover.
-- **Blind.** A receiver taking the ball from behind turns the head to the
-  neck's limit and the trunk further than a front catch, on `blind`.
-- **One hand.** With `hands === 1` the far arm stays out for balance
-  through the catch and comes to the ball over the gather.
-- **The secure.** After the gather a beat of absorb: elbows draw the ball
-  to the chest, the trunk gives a little, scaled by `relSpeed` and the
-  grade. Zero for a soft clean ball.
-- **The bobble.** The engine's own gather pops the ball; the hands chase
-  it (they already follow `input.ball`), the head follows, the trunk
-  checks.
-- **The drop.** A `touch.kind` of `fumble` on the athlete's own id draws a
-  grab after the ball for a third of a second: hands down after it, eyes
-  on it, a half step of trunk.
-- **The snatch.** An interceptor (a hand in the map on the other side from
-  the thrower) rises faster than a receiver and aims at the line ahead of
-  the ball.
-- Player Lab clips: `bobble`, `blindCatch`, `oneHandCatch`, `snatch`,
-  `drop`; `npm run pose` photographs them.
-
-## 5. Constants (`positional/constants.ts`, the CATCH banner)
+## 4. Constants (`positional/constants.ts`, the CATCH banner)
 
 `CATCH_STRIDE_SPEED 4`, `CATCH_BLIND 0.9`, `CATCH_STRETCH 1.2`,
 `CATCH_TWO_HAND 0.6`, `CATCH_TRAFFIC_CAP 1.6`, `CATCH_LOOSE 0.8`,
@@ -180,7 +153,7 @@ The snapshot's `gather` already clones whole and carries `catch`.
 rationale beside it. `CATCH_BASE` may move to hold the completion rate the
 old model produced; `probe:catching` measures it.
 
-## 6. Verification
+## 5. Verification
 
 - `tests/catching.test.ts`: the posture (extension, side, blind, hands,
   traffic); the price monotone in every term and `pClean < pHold`; a
@@ -190,7 +163,4 @@ old model produced; `probe:catching` measures it.
   presence gates (a gather without `catch` samples as it did).
 - `probe:catching` (`src/calibrate/probeCatching.ts`): completion, drop,
   bobble, one-hand, blind, aerial-loose rates over N matches.
-- `gyre3d/tests/rig.test.ts` "catching": every new input is an exact
-  no-op absent; the blind turn, the one-hand far arm, the absorb, the
-  drop and the snatch each move what they say and nothing else.
 - Golden regenerated with `probe:fingerprint`; calibration at 400.

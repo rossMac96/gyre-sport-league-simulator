@@ -1,9 +1,0 @@
-/*
- * Page frame only. Everything the broadcast itself wears now lives in
- * `broadcast/shell.css`, scoped to `.broadcast`, so the franchise app can mount
- * the same show without this file repainting its league chrome.
- */
-:root { color-scheme: dark; font-family: "Avenir Next", "Segoe UI", sans-serif; color: #eef3f3; background: #142731; font-synthesis: none; }
-* { box-sizing: border-box; }
-body { margin: 0; }
-[hidden] { display: none !important; }

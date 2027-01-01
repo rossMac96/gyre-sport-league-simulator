@@ -88,63 +88,6 @@ pairings. The reviewed replay fingerprint moved from `c611716c` to `0374e3d7`
 because every drawn outcome the old resolvers produced is gone from the
 stream. No calibration target was relaxed.
 
-## The presentation's soft bodies
-
-The renderer contract is still unchanged. `gyre3d/src/soft/` gives the ball, the
-athletes' flesh and the contacts between bodies, ball and wall a deformable
-picture, built only on what this contract already publishes: the trajectory's
-segment boundaries are the contacts, the per-tick velocity is analytic, and
-`facing`, `lift` and `fatigue` drive the body. The layer never moves the ball,
-never moves a foot, never claims a touch the engine did not rule and never draws
-a random number; a ball the engine sends through a defender is drawn with the
-defender yielding off its line, not with the ball diverted. TDD section 5's mass
-and inflation joined `src/geometry/constants.ts` for it, read by nothing in the
-engine. The design is `docs/superpowers/specs/2026-09-08-soft-body-design.md`.
-
-## The defence, named
-
-The renderer contract grows by one field and five words, and stays presentation
-only. `players[].action` gains `mark`, `close`, `press`, `guard` and `strip`, and
-`players[].engage` carries the point each is played against and a weight the
-engine fades over the approach -- a marker two strides from his man is still a
-runner, and the stance arrives with him. Every one is read off state the engine
-already resolved (the duty `assignTargets` recorded, the strip hazard's own
-search, the possession the loop took); none of them is decided for the picture.
-Absent, the snapshot is what it was, and the golden fingerprint is untouched.
-`gyre3d` draws them: the ready stance the four duties share (low, wide, hands
-up), the set arms of a close-out and of the Warden on the axis, the press's hand
-that keeps going for the ball, and the lunge and pull-in of a strip over the
-engine's own gather. The Player Lab has a clip for each and `npm run pose`
-photographs them.
-
-## The attack, named
-
-Four more words on the same field, still presentation only and still decided
-by nothing: `shield` (the carrier with the presser inside a stride of him,
-played against the presser with the press's own fade), `set` (a carrier the
-loop has decided to hold, played against the Keep, the weight rising over half a
-second of the hold and fading with his speed), and `show` and `cut` (a teammate
-of the carrier on his route, standing and running, played against the carrier
-and fading out past pass range). Absent, the snapshot is what it was, and the
-golden fingerprint is untouched. `gyre3d` draws them: the shield takes the ball
-to the far hip, turns its back on the presser and holds a bent guard arm across
-the front; the set cocks the ball at the throwing shoulder, staggers toward the
-Keep and puts the eyes on the Window; showing presents both hands to the carrier
-and cutting raises the near one over the stride. The rig also reads two things
-the words never said: a `shot` is a jab or a lob by the range of the published
-trajectory's first leg, and a `releaseRecover` is a roll rather than a throw at
-half effort. The Player Lab has a clip for each and `npm run pose` photographs
-them.
-
-The contract grows by one more field, `ball.flight.releasePlay`: how set and how
-shielded the carrier was when he let go, so a throw starts from the pose the
-carry was in. With it, every weight the renderer reads now fades over time at
-the seams metres cannot see -- the catch, the release, the decision -- as well
-as over the metres of approach. `gyre3d` spends one weight as three curves (the
-hands lead and overshoot a little, the trunk follows, the hips arrive last),
-holds every stance alive at the athlete's own tempo, and takes a throw from a
-set from the cocked ball on the set's own base.
-
 ## The catch, read off the hands
 
 The engine's side of this is a change, not a layer: a receiver is ruled at the
@@ -164,17 +107,3 @@ last hand did, and a loose flight launched by a fumble or a knock is stamped
 with the touch that spilled it; `ball.flight.hands` now exists on loose flights
 too, so the reach the rig already reads off the trajectory fires for rebounds.
 Absent, every field is the catch as it was.
-
-`gyre3d` draws it. The reach reads the same posture ahead of the contact off the
-closest approach (`rig/contest.ts` `catchRead`) and the engine's own record
-after it, so the two agree at the handover; a receiver's eyes go to his own ball
-and hand over to the carry's look rather than switching on the catch frame. A
-ball from behind the eyes opens the trunk further and turns the head to the
-neck's limit; a one-handed ball keeps the far arm out for balance and brings it
-in over the gather; a hard ball is secured after the gather, drawn in against
-the chest with the trunk giving, and a soft clean one is not; a bobble is chased
-from beneath with the hands open; a fumble is grabbed after for a third of a
-second; an interceptor's hand goes up later and faster than a receiver's, lower
-into it, fingers spread. The Player Lab has a clip for each (`bobble`,
-`blindCatch`, `oneHandCatch`, `snatch`, `drop`) and `npm run pose` photographs
-them.

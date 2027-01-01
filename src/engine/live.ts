@@ -364,7 +364,7 @@ export const snapshotOf = (s: MatchState): MatchSnapshot => {
 				// the contact resolves. The presentation needs it for the same reason the
 				// resolver does: an arm that starts before the athlete has read the ball is
 				// a body that knew, and an arm that starts at the touch is one that did not
-				// react at all. See `gyre3d/src/rig/contest.ts`.
+				// react at all. The presentation reads this resolved reaction time.
 				...(b.hands ? { hands: { ...b.hands } } : {}),
 				...(b.timeBase ? { timeBase: b.timeBase } : {}), ...(b.trajectory ? { trajectory: b.trajectory } : {}),
 				...(b.touch ? { touch: b.touch } : {}),

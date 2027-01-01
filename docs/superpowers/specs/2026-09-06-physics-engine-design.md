@@ -184,8 +184,7 @@ survive. `engineVersion` becomes `0.3.0`. The seam file changes only there.
 
 Snapshots keep `pos/height/velocity/visible/carrier/gather/flight.trajectory`;
 `flight.touch` remains as the contact marker the renderer poses on (now set
-by real contacts). `film.ts` is unchanged. gyre3d is untouched; its camera
-pacing test is a downstream consumer of the stream and is expected to move.
+by real contacts). `film.ts` is unchanged.
 
 ## 6. Determinism and gates
 

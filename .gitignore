@@ -11,8 +11,6 @@ coverage/
 .idea/
 .a5c/
 # Scratch scripts are promote-or-drop: move them into src/ or tests/, or delete them.
-# Not only at the root -- gyre3d grows its own, and one of them was committed by a
-# sweep before the pattern reached down here.
 scratch_*.mjs
 /scratch_*.ts
 /_scratch_*.ts
