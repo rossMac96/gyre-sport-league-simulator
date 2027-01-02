@@ -24,6 +24,7 @@
 		"probe:offball": "tsx --no-cache src/calibrate/probeOffBall.ts",
 		"gm": "tsx --no-cache src/cli/gm.ts",
 		"web": "npm --prefix gyre3d run dev --",
+		"web:live": "npm --prefix gyre-live/frontend run dev --",
 		"web:build": "npm --prefix gyre3d run build",
 		"probe:standings": "tsx --no-cache src/calibrate/probeStandings.ts",
 		"probe:roleValue": "tsx --no-cache src/calibrate/probeRoleValue.ts"
