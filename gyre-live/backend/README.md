@@ -39,11 +39,16 @@ runtime.  The decision function consumes the resolved context and has no
 separate 2v2 decision path.  Ring band hand-off, substitutions and the other
 seven-a-side procedures are not implemented in this phase.
 
-## Tests
+## Environment and tests
 
-From this directory:
+Use [uv](https://docs.astral.sh/uv/) for dependency and virtual-environment
+management. From this directory:
 
 ```sh
-python -m pip install -e '.[test]'
-python -m pytest
+uv sync --extra test
+uv run pytest
 ```
+
+`uv sync` creates the project-local `.venv` when it is missing, installs the
+project and test dependencies, and maintains `uv.lock`. No manual `pip` install
+or virtual-environment activation is needed.

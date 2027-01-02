@@ -270,7 +270,8 @@ supply ideas, but its ahead-of-time cut list is not directly reusable.
   `num_players` constant, set before running (currently `2` per team). Do not
   build separate 2v2-specific rules or decision paths; the same simulation
   should consume that value.
-- Backend: FastAPI, Pydantic v2, and WebSockets.
+- Backend: FastAPI, Pydantic v2, and WebSockets. Use uv for dependency and
+  project-local `.venv` management from `gyre-live/backend/`; commit `uv.lock`.
 - Camera: free mode by default; the proposed mouse and keyboard bindings are
   approved. Manual input selects free mode; `C` switches to automatic mode when
   that later phase exists.
