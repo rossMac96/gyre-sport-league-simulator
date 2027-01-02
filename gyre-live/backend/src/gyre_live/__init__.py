@@ -1,4 +1,4 @@
-"""Pure decision-layer API for the local Gyre live prototype."""
+"""Value models and deterministic runtime for the local Gyre live prototype."""
 
 from .decisions import (
     NoLegalActionError,
@@ -6,30 +6,63 @@ from .decisions import (
     generate_player_candidates,
 )
 from .models import (
+    BallState,
     CarryAction,
     DecisionContext,
     HoldAction,
     KeepState,
+    MatchConfig,
+    MatchEvent,
+    MatchEventKind,
+    MatchSnapshot,
+    PauseCommand,
     PassAction,
     PlayerAction,
     PlayerState,
     PossessionState,
+    ResumeCommand,
+    ScoreState,
+    SessionCommand,
+    SessionStatus,
+    SetSpeedCommand,
+    ServiceError,
+    SpeedCommand,
     ShotAction,
     Vec2,
+    Vec3,
 )
+from .runtime import MatchRuntime
+from .session import MatchSession, Session
 
 __all__ = [
+    "BallState",
     "CarryAction",
     "DecisionContext",
     "HoldAction",
     "KeepState",
+    "MatchConfig",
+    "MatchEvent",
+    "MatchEventKind",
+    "MatchRuntime",
+    "MatchSession",
+    "MatchSnapshot",
     "NoLegalActionError",
+    "PauseCommand",
     "PassAction",
     "PlayerAction",
     "PlayerState",
     "PossessionState",
+    "ResumeCommand",
+    "ScoreState",
+    "Session",
+    "SessionCommand",
+    "SessionStatus",
+    "SetSpeedCommand",
+    "ServiceError",
+    "SpeedCommand",
     "ShotAction",
     "Vec2",
+    "Vec3",
     "decide_player_action",
     "generate_player_candidates",
 ]

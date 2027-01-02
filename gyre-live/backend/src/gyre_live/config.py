@@ -1,8 +1,8 @@
 """Settings shared by the live prototype.
 
-There was no Python runtime here yet.  The roster size is deliberately one
-setting rather than a collection of 2v2-specific decision branches; the fixed
-step runtime will consume it when it builds a match context in sequence 2.
+The roster size is deliberately one setting rather than a collection of 2v2-
+specific decision branches; the fixed-step runtime consumes it when building
+its match roster.
 """
 
 from typing import Final

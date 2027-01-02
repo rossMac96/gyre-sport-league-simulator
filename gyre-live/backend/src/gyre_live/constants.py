@@ -1,4 +1,4 @@
-"""Law and reference values used by the first decision layer.
+"""Law, geometry, and fixed-step reference values for the live prototype.
 
 The TypeScript engine has no Python decision module yet.  Keep the numbers
 beside their source here instead of hiding them in candidate-generation code.
@@ -7,6 +7,11 @@ values.
 """
 
 from typing import Final
+
+# The simulation clock is independent of rendering and wall-clock speed.
+FIXED_STEP_S: Final[float] = 0.02  # 50 Hz
+DEFAULT_ROTATION_RPM: Final[float] = 1.0  # TDD Rev 1.0, section 1: one turn/minute
+MAX_PLAYERS_PER_TEAM: Final[int] = 7  # TDD Rev 1.0: seven-a-side roster bound
 
 # TDD Rev 1.0, section 3.3: four seconds and four steps, whichever comes first.
 POSSESSION_SECONDS: Final[float] = 4.0
@@ -35,8 +40,14 @@ KEEP_LANE_CLEARANCE_M: Final[float] = 1.1
 COLLAR_CLEARANCE_M: Final[float] = 0.08
 PITCH_CLEARANCE_M: Final[float] = 0.2
 
+# Prototype starting presentation value, not a calibration target.
+BALL_HELD_HEIGHT_M: Final[float] = 1.0
+
 __all__ = [
+    "BALL_HELD_HEIGHT_M",
     "CARRY_SPEED_MPS",
+    "DEFAULT_ROTATION_RPM",
+    "FIXED_STEP_S",
     "CINDER_RADIUS_M",
     "CINDER_OCCUPANCY_LIMIT",
     "COLLAR_CLEARANCE_M",
@@ -46,6 +57,7 @@ __all__ = [
     "KEEP_LANE_CLEARANCE_M",
     "KEEP_RADIUS_M",
     "MAX_PASS_DISTANCE_M",
+    "MAX_PLAYERS_PER_TEAM",
     "PITCH_CLEARANCE_M",
     "PITCH_RADIUS_M",
     "POSSESSION_SECONDS",
