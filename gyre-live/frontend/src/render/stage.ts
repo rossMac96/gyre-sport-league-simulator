@@ -1,12 +1,14 @@
 import * as THREE from "three";
+import { FreeCamera } from "../camera/freeCamera";
 
 // The old Stage contains mirror, AO, bloom, depth-of-field, and film lighting
-// passes. This lightweight stage owns only a renderer, a fixed presentation
-// camera, and basic lights; camera controls belong to the later camera chunk.
+// passes. This lightweight stage owns only a renderer, a presentation camera,
+// and basic lights; FreeCamera owns the controls without a match loop.
 export class Stage {
 	readonly renderer: THREE.WebGLRenderer;
 	readonly scene = new THREE.Scene();
 	readonly camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+	readonly freeCamera: FreeCamera;
 	private readonly resizeObserver: ResizeObserver;
 	private width = 0;
 	private height = 0;
@@ -18,6 +20,10 @@ export class Stage {
 		this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
 		this.renderer.toneMappingExposure = 1.1;
 		this.renderer.domElement.className = "live-scene__canvas";
+		this.renderer.domElement.setAttribute(
+			"aria-label",
+			"Resolved Gyre match. Middle-drag to orbit, Shift + middle-drag to pan.",
+		);
 		container.append(this.renderer.domElement);
 
 		this.scene.background = new THREE.Color("#0b1118");
@@ -27,8 +33,7 @@ export class Stage {
 		const fill = new THREE.DirectionalLight("#8db7ff", 1);
 		fill.position.set(-10, 8, -12);
 		this.scene.add(hemisphere, key, fill);
-		this.camera.position.set(14, 24, 28);
-		this.camera.lookAt(0, 0, 0);
+		this.freeCamera = new FreeCamera(this.camera);
 		this.resize();
 		this.resizeObserver = new ResizeObserver(() => {
 			this.resize();
@@ -54,6 +59,9 @@ export class Stage {
 	// requestAnimationFrame match loop and no wall-clock state in the scene.
 	render(): void {
 		this.resize();
+		// In automatic mode this is a no-op, leaving the future sequence 5
+		// component in control. Manual input selects free mode before rendering.
+		this.freeCamera.apply();
 		this.renderer.render(this.scene, this.camera);
 	}
 

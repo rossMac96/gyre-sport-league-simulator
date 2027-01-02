@@ -27,6 +27,11 @@ body {
 	height: 100%;
 }
 
+.live-scene__canvas:focus-visible {
+	outline: 2px solid #8db7ff;
+	outline-offset: -2px;
+}
+
 .live-hud {
 	min-width: 0;
 	padding: 1rem;
@@ -108,6 +113,38 @@ body {
 
 .session-hud__error {
 	color: #f0a29a;
+}
+
+.camera-help {
+	box-sizing: border-box;
+	margin-top: 1rem;
+	padding: 1rem;
+	border: 1px solid #35404b;
+	border-radius: 0.5rem;
+	background: #1b222a;
+}
+
+.camera-help h2 {
+	margin: 0 0 0.75rem;
+	font-size: 1rem;
+}
+
+.camera-help p {
+	margin: 0.45rem 0;
+	color: #aab7c4;
+	font-size: 0.8rem;
+	line-height: 1.45;
+}
+
+.camera-help p.camera-help__automatic {
+	color: #7f8c99;
+}
+
+.camera-help__status {
+	display: block;
+	margin-top: 0.75rem;
+	color: #8bd5a2;
+	font-size: 0.8rem;
 }
 
 @media (max-width: 800px) {

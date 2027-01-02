@@ -3,8 +3,8 @@
 This directory is the new Python prototype backend. Sequence 1 contains the
 pure carrier decision layer. Sequence 2 adds the deterministic fixed-step
 runtime, value-only snapshot contracts, and a local FastAPI WebSocket session.
-The `gyre-live` frontend and the movement/physics/rules expansion are later
-phases.
+The `gyre-live` frontend is a presentation/transport client; the
+movement/physics/rules expansion remains a later phase.
 
 ## Package layout
 
@@ -93,6 +93,9 @@ From this directory, install dependencies and start the service with uv:
 uv sync --extra test
 uv run uvicorn gyre_live.app:app --host 127.0.0.1 --port 8000
 ```
+
+The project dependencies include `websockets`, which Uvicorn needs for the `/ws`
+endpoint.
 
 The service exposes:
 
