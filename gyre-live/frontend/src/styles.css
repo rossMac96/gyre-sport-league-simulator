@@ -1,0 +1,90 @@
+:root {
+	font-family: system-ui, sans-serif;
+	color: #e8edf2;
+	background: #11151a;
+}
+
+body {
+	margin: 0;
+}
+
+#app {
+	padding: 1rem;
+}
+
+.session-hud {
+	box-sizing: border-box;
+	max-width: 52rem;
+	padding: 1rem;
+	border: 1px solid #35404b;
+	border-radius: 0.5rem;
+	background: #1b222a;
+}
+
+.session-hud__header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.session-hud h1 {
+	margin: 0;
+	font-size: 1.25rem;
+}
+
+.session-hud__connection[data-state="open"] {
+	color: #8bd5a2;
+}
+
+.session-hud__connection[data-state="error"] {
+	color: #f0a29a;
+}
+
+.session-hud__stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	gap: 0.75rem;
+	margin: 1rem 0;
+}
+
+.session-hud__stats div {
+	min-width: 0;
+}
+
+.session-hud__stats dt {
+	color: #aab7c4;
+	font-size: 0.8rem;
+}
+
+.session-hud__stats dd {
+	margin: 0.2rem 0 0;
+	overflow-wrap: anywhere;
+}
+
+.session-hud__controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 0.6rem;
+}
+
+.session-hud__controls label {
+	display: grid;
+	gap: 0.25rem;
+	color: #aab7c4;
+	font-size: 0.8rem;
+}
+
+.session-hud__controls input {
+	width: 6rem;
+}
+
+.session-hud button,
+.session-hud input {
+	font: inherit;
+}
+
+.session-hud__error {
+	color: #f0a29a;
+}
