@@ -20,3 +20,10 @@ scratch_*.mjs
 
 # Blender writes a .blend1 backup beside every save; the .blend is the source.
 *.blend1
+
+# Python live prototype
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
