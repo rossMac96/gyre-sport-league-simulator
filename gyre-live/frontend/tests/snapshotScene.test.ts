@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { SnapshotScene } from "../src/render/snapshotScene";
 import type { MatchSnapshot, PlayerState } from "../src/wire/types";
+import { loadAthleteAsset } from "./athleteAsset";
+
+const athleteAsset = loadAthleteAsset();
 
 function player(id: string, teamId: string, x: number, y: number, onPitch = true): PlayerState {
 	return {
@@ -50,7 +53,7 @@ function makeSnapshot(): MatchSnapshot {
 
 describe("SnapshotScene", () => {
 	it("creates team proxies and copies resolved player and ball positions", () => {
-		const scene = new SnapshotScene();
+		const scene = new SnapshotScene(athleteAsset);
 		expect(scene.group.visible).toBe(false);
 		scene.update(makeSnapshot());
 
@@ -68,7 +71,7 @@ describe("SnapshotScene", () => {
 	});
 
 	it("hides invisible and dead balls without integrating their velocity", () => {
-		const scene = new SnapshotScene();
+		const scene = new SnapshotScene(athleteAsset);
 		const snapshot = makeSnapshot();
 		snapshot.ball.visible = false;
 		scene.update(snapshot);
@@ -89,7 +92,7 @@ describe("SnapshotScene", () => {
 	});
 
 	it("uses the resolved Keep heading without advancing it locally", () => {
-		const scene = new SnapshotScene();
+		const scene = new SnapshotScene(athleteAsset);
 		const snapshot = makeSnapshot();
 		scene.update(snapshot);
 		expect(scene.keep.drum.rotation.y).toBeCloseTo(Math.PI / 2);
@@ -101,7 +104,7 @@ describe("SnapshotScene", () => {
 	});
 
 	it("hides off-pitch athletes and removes departed roster entries", () => {
-		const scene = new SnapshotScene();
+		const scene = new SnapshotScene(athleteAsset);
 		const snapshot = makeSnapshot();
 		scene.update(snapshot);
 		const away = snapshot.players[1];

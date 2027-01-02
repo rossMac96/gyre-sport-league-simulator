@@ -1,4 +1,5 @@
 import "./styles.css";
+import { loadAsset } from "./athlete/asset";
 import { FreeCameraInput } from "./camera/input";
 import { SnapshotClient } from "./client/snapshotClient";
 import { backendWebSocketUrl, sameOriginWebSocketUrl } from "./client/url";
@@ -21,40 +22,51 @@ if (root !== null) {
 	root.replaceChildren(sceneHost, hudHost);
 	const hud = createSessionHud(hudHost);
 	const cameraHelp = createCameraHelp(hudHost);
-	try {
-		const snapshotScene = new SnapshotScene();
-		const stage = new Stage(sceneHost);
-		stage.scene.add(snapshotScene.group);
-		let focusTarget: ThreeCoordinates | null = null;
-		const cameraInput = new FreeCameraInput(stage.renderer.domElement, stage.freeCamera, {
-			keyboardTarget: window,
-			getFocusTarget: () => focusTarget,
-			onChange: () => stage.render(),
-			onStatus: (message) => cameraHelp.setStatus(message),
-		});
-		window.addEventListener("beforeunload", () => cameraInput.dispose(), { once: true });
-		const explicitBackendUrl = import.meta.env.VITE_GYRE_LIVE_BACKEND_URL?.trim();
-		const socketUrl = explicitBackendUrl
-			? backendWebSocketUrl(explicitBackendUrl)
-			: sameOriginWebSocketUrl(window.location);
-		const client = new SnapshotClient({
-			url: socketUrl,
-			onSnapshot: (snapshot) => {
-				focusTarget = pitchToThree(snapshot.ball.position);
-				hud.update(snapshot);
-				snapshotScene.update(snapshot);
-				stage.render();
-			},
-			onConnectionChange: (state) => hud.setConnection(state),
-			onError: (message) => hud.setError(message),
-		});
-		hud.bindControls((command) => {
-			client.sendCommand(command);
-		});
-		stage.render();
-		client.connect();
-	} catch (error) {
-		hud.setConnection("error");
-		hud.setError(error instanceof Error ? error.message : "Could not start Gyre Live");
-	}
+
+	void (async () => {
+		try {
+			// The binary contains the skinned meshes, body blends, skeleton and
+			// baked clips. It is a presentation asset, not match data.
+			const athleteAsset = await loadAsset("/athlete.bin");
+			const snapshotScene = new SnapshotScene(athleteAsset);
+			const stage = new Stage(sceneHost);
+			stage.scene.add(snapshotScene.group);
+			let focusTarget: ThreeCoordinates | null = null;
+			const cameraInput = new FreeCameraInput(stage.renderer.domElement, stage.freeCamera, {
+				keyboardTarget: window,
+				getFocusTarget: () => focusTarget,
+				onChange: () => stage.render(),
+				onStatus: (message) => cameraHelp.setStatus(message),
+			});
+			const explicitBackendUrl = import.meta.env.VITE_GYRE_LIVE_BACKEND_URL?.trim();
+			const socketUrl = explicitBackendUrl
+				? backendWebSocketUrl(explicitBackendUrl)
+				: sameOriginWebSocketUrl(window.location);
+			const client = new SnapshotClient({
+				url: socketUrl,
+				onSnapshot: (snapshot) => {
+					focusTarget = pitchToThree(snapshot.ball.position);
+					hud.update(snapshot);
+					snapshotScene.update(snapshot);
+					stage.render();
+				},
+				onConnectionChange: (state) => hud.setConnection(state),
+				onError: (message) => hud.setError(message),
+			});
+			hud.bindControls((command) => {
+				client.sendCommand(command);
+			});
+			window.addEventListener("beforeunload", () => {
+				cameraInput.dispose();
+				client.close();
+				snapshotScene.dispose();
+				stage.dispose();
+			}, { once: true });
+			stage.render();
+			client.connect();
+		} catch (error) {
+			hud.setConnection("error");
+			hud.setError(error instanceof Error ? error.message : "Could not start Gyre Live");
+		}
+	})();
 }

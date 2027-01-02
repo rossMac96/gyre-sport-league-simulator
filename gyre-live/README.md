@@ -73,11 +73,19 @@ ball, and Keep transforms and displays the resolved score, possession resources,
 and latest event. It does not interpolate a future outcome or advance match state
 from wall time.
 
+Athletes use the baked skinned model in `frontend/public/athlete.bin`, with the
+local parser, rig, appearance, and instanced renderer under `frontend/src/athlete`.
+Idle, walking, jogging, sprinting, crouching, throwing, catching, hitting, and
+celebration clips are selected from resolved snapshot time, velocity, actions, and
+events. Repeated paused snapshots do not advance the animation phase. The browser
+only observes resolved values; it does not run the old film motion pipeline or
+consume simulation randomness.
+
 The local roster is a reduced test configuration. Full seven-a-side procedures,
 complete foul sanctions and restarts, league/coach/tactics/scouting, cameras,
 film/replay, workers, precomputed data, and calibration remain outside this
-sequence. The lightweight athlete proxies are intentional; no old `gyre3d`
-simulation or film path is imported by the viewer.
+sequence. No old `gyre3d` simulation, film, league, director, season UI, LED, or
+worker path is imported by the viewer.
 
 ## Verification
 
