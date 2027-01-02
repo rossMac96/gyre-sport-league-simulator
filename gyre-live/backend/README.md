@@ -1,10 +1,12 @@
 # Gyre live backend
 
 This directory is the new Python prototype backend. Sequence 1 contains the
-pure carrier decision layer. Sequence 2 adds the deterministic fixed-step
+pure carrier decision layer. Sequence 2 added the deterministic fixed-step
 runtime, value-only snapshot contracts, and a local FastAPI WebSocket session.
-The `gyre-live` frontend is a presentation/transport client; the
-movement/physics/rules expansion remains a later phase.
+Sequence 4 adds authoritative player movement, ball flight, passing/catching,
+possession resolution, Window scoring, and Spout restarts. The `gyre-live`
+frontend remains a presentation/transport client; it does not simulate or
+predict those outcomes.
 
 ## Package layout
 
@@ -51,9 +53,10 @@ a pass whose receiver is no longer legal, or a hold/carry that can no longer
 be retained under the possession limits is not treated as committed.
 
 The initial policy is intentionally small and uncalibrated. A closed Window
-is not an illegal shot: the acceptance cone lowers the shot's score instead.
-Pass lanes may contain opponents (interception is a possible outcome), but a
-lane through the Keep is not offered as a direct pass.
+is not an illegal shot: the runtime resolves the actual rotating aperture at
+impact instead of assigning an outcome at release. Pass lanes may contain
+opponents (interception is a possible outcome), but a lane through the Keep is
+not offered as a direct pass.
 
 ## Fixed-step runtime
 
@@ -70,17 +73,17 @@ wall clock. Time and Keep heading are derived from the integer tick. The RNG is
 created from `MatchConfig.seed`, or can be injected explicitly for a test. A
 carrier decision is made only when its commitment slot is empty; subsequent
 ticks do not call the policy again while that action is active. Duration-based
-`hold` commitments expire from the integer tick clock; other action execution
-is left to the later physics/rules layer.
+`hold` commitments expire from the integer tick clock. A selected pass or shot
+remains a commitment cue until the following simulation step releases it.
 
-Sequence 2 deliberately stops at resolved state and commitment lifecycle. It
-does **not** execute player movement, ball flight, four-second/four-step
-possession enforcement, pass/catch resolution, fouls, substitutions, or
-scoring. `complete_action` and `interrupt_action` are lifecycle hooks for the
-later physics/rules layer; selecting a pass or shot does not assert an outcome.
-The initial roster is a reduced test configuration, not a replacement rule
-set. Seven-a-side-only procedures remain unsupported rather than being silently
-redefined.
+Sequence 4 resolves deterministic off-ball movement, ballistic passes and shots,
+contacts, catches/interceptions, loose-ball recovery, possession limits, fouls,
+Window scoring, and the dead-ball transit to the opposite Spout. A score is
+registered only after the whole ball crosses the Window plane; the ball is dead
+and hidden from Window entry until the Spout lip. The initial roster is a reduced
+test configuration, not a replacement rule set. Seven-a-side substitutions,
+full foul sanctions/restarts, league/coach/tactics/scouting, replay, workers, and
+calibration remain unsupported rather than being silently redefined.
 
 `gyre_live.config.num_players` is the single roster-size setting. The runtime
 uses it for both teams and has no separate 2v2 decision path.

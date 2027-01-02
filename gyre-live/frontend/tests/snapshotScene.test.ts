@@ -25,6 +25,10 @@ function makeSnapshot(): MatchSnapshot {
 			velocity: { x: 0, y: 0, z: 0 },
 			state: "held",
 			carrier_id: "home-1",
+			dead: false,
+			visible: true,
+			last_touch_player_id: "home-1",
+			flight_kind: null,
 		},
 		keep: {
 			position: { x: 0, y: 0 },
@@ -33,7 +37,13 @@ function makeSnapshot(): MatchSnapshot {
 			angular_velocity_deg_s: 6,
 		},
 		score: { home: 0, away: 0 },
-		possession: { player_id: "home-1", seconds_remaining: 4, steps_remaining: 4 },
+		possession: {
+			player_id: "home-1",
+			seconds_remaining: 4,
+			steps_remaining: 4,
+			seconds_elapsed: 0,
+			steps_taken: 0,
+		},
 		events: [],
 	};
 }
@@ -55,6 +65,27 @@ describe("SnapshotScene", () => {
 		expect(away.group.position.toArray()).toEqual([-1, 0, 2]);
 		expect(scene.ball.group.position.toArray()).toEqual([1, 1, -2]);
 		expect(home.group.visible).toBe(true);
+	});
+
+	it("hides invisible and dead balls without integrating their velocity", () => {
+		const scene = new SnapshotScene();
+		const snapshot = makeSnapshot();
+		snapshot.ball.visible = false;
+		scene.update(snapshot);
+		expect(scene.ball.group.visible).toBe(false);
+		expect(scene.ball.group.position.toArray()).toEqual([1, 1, -2]);
+
+		snapshot.ball.visible = true;
+		snapshot.ball.dead = true;
+		scene.update(snapshot);
+		expect(scene.ball.group.visible).toBe(false);
+
+		snapshot.ball.dead = false;
+		snapshot.ball.position = { x: 3, y: 4, z: 2 };
+		snapshot.ball.velocity = { x: 100, y: 100, z: 100 };
+		scene.update(snapshot);
+		expect(scene.ball.group.visible).toBe(true);
+		expect(scene.ball.group.position.toArray()).toEqual([3, 2, -4]);
 	});
 
 	it("uses the resolved Keep heading without advancing it locally", () => {

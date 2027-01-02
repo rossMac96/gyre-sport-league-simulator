@@ -79,6 +79,28 @@ function booleanField(record: JsonObject, key: string, path: string): boolean {
 	return value;
 }
 
+function optionalBooleanField(
+	record: JsonObject,
+	key: string,
+	path: string,
+	defaultValue: boolean,
+): boolean {
+	return record[key] === undefined ? defaultValue : booleanField(record, key, path);
+}
+
+function nullableStringField(
+	record: JsonObject,
+	key: string,
+	path: string,
+	nonEmpty = false,
+): string | null {
+	const value = record[key];
+	if (value === undefined || value === null) {
+		return null;
+	}
+	return stringField(record, key, path, nonEmpty);
+}
+
 function arrayField(record: JsonObject, key: string, path: string): unknown[] {
 	const value = record[key];
 	if (!Array.isArray(value)) {
@@ -98,6 +120,31 @@ function literalField<T extends string>(
 		fail(`${path}.${key}`, values.join(", "));
 	}
 	return value as T;
+}
+
+function nullableLiteralField<T extends string>(
+	record: JsonObject,
+	key: string,
+	path: string,
+	values: readonly T[],
+): T | null {
+	const value = record[key];
+	if (value === undefined || value === null) {
+		return null;
+	}
+	return literalField(record, key, path, values);
+}
+
+function nullablePointsField(record: JsonObject, key: string, path: string): 1 | 2 | null {
+	const value = record[key];
+	if (value === undefined || value === null) {
+		return null;
+	}
+	const points = numberField(record, key, path, { integer: true, min: 1, max: 2 });
+	if (points !== 1 && points !== 2) {
+		return fail(`${path}.${key}`, "1 or 2");
+	}
+	return points;
 }
 
 function parseVec2(value: unknown, path: string): Vec2 {
@@ -164,6 +211,14 @@ function parseBall(value: unknown, path: string): BallState {
 		state: literalField(record, "state", path, ["held", "loose", "flight"] as const),
 		carrier_id:
 			carrierId === null ? null : stringField(record, "carrier_id", path, true),
+		dead: optionalBooleanField(record, "dead", path, false),
+		visible: optionalBooleanField(record, "visible", path, true),
+		last_touch_player_id: nullableStringField(record, "last_touch_player_id", path, true),
+		flight_kind: nullableLiteralField(record, "flight_kind", path, [
+			"pass",
+			"shot",
+			"loose",
+		] as const),
 	};
 }
 
@@ -186,6 +241,14 @@ function parsePossession(value: unknown, path: string): PossessionState {
 		player_id: stringField(record, "player_id", path, true),
 		seconds_remaining: numberField(record, "seconds_remaining", path, { min: 0 }),
 		steps_remaining: numberField(record, "steps_remaining", path, { min: 0 }),
+		seconds_elapsed:
+			record.seconds_elapsed === undefined
+				? 0
+				: numberField(record, "seconds_elapsed", path, { min: 0 }),
+		steps_taken:
+			record.steps_taken === undefined
+				? 0
+				: numberField(record, "steps_taken", path, { integer: true, min: 0 }),
 	};
 }
 
@@ -202,6 +265,16 @@ const eventKinds: readonly MatchEventKind[] = [
 	"action_completed",
 	"action_interrupted",
 	"decision_unavailable",
+	"pass",
+	"catch",
+	"shot",
+	"shot_miss",
+	"turnover",
+	"score",
+	"spout",
+	"foul",
+	"possession",
+	"ball_loose",
 ];
 
 function parseEvent(value: unknown, path: string): MatchEvent {
@@ -216,6 +289,11 @@ function parseEvent(value: unknown, path: string): MatchEvent {
 		action:
 			action === null ? null : parsePlayerAction(action, `${path}.action`),
 		detail: detail === null ? null : stringField(record, "detail", path),
+		team_id: nullableStringField(record, "team_id", path, true),
+		points: nullablePointsField(record, "points", path),
+		outcome: nullableStringField(record, "outcome", path),
+		target_player_id: nullableStringField(record, "target_player_id", path, true),
+		cause: nullableStringField(record, "cause", path),
 	};
 }
 

@@ -1,6 +1,6 @@
 # Gyre Live
 
-Gyre Live is the sequence 3 browser viewer for the Python realtime backend. The
+Gyre Live is the sequence 4 browser viewer for the Python realtime backend. The
 backend owns the match, fixed-step simulation, random stream, and resolved events.
 The browser only renders resolved snapshots and sends session commands; it does
 not simulate or predict a match.
@@ -59,18 +59,25 @@ simulation behavior.
 
 Free mode is the default. Manual camera input selects free mode immediately and
 does not consume snapshot data or simulation randomness. Player selection and the
-intelligent/automatic camera are not part of sequence 3.
+intelligent/automatic camera remain sequence 5 work.
 
 The session HUD provides pause, resume, and speed commands. These commands affect
 only subsequent backend scheduling.
 
-## Current backend limitations
+## Resolved match behavior and remaining limits
 
-The backend currently advances the integer tick, simulation time, Keep heading,
-and carrier-action commitment lifecycle. It does **not** yet move players, resolve
-ball flight, complete passes or shots, enforce possession laws, or score. The
-viewer renders only the resolved values it receives; it does not fill in those
-outcomes locally.
+Sequence 4 resolves deterministic player movement, ball flight, passing and
+catching, interceptions, loose-ball recovery, four-second/four-step possession
+limits, Window scoring, and Spout restarts. The viewer copies the resolved player,
+ball, and Keep transforms and displays the resolved score, possession resources,
+and latest event. It does not interpolate a future outcome or advance match state
+from wall time.
+
+The local roster is a reduced test configuration. Full seven-a-side procedures,
+complete foul sanctions and restarts, league/coach/tactics/scouting, cameras,
+film/replay, workers, precomputed data, and calibration remain outside this
+sequence. The lightweight athlete proxies are intentional; no old `gyre3d`
+simulation or film path is imported by the viewer.
 
 ## Verification
 

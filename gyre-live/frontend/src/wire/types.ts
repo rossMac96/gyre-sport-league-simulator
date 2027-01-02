@@ -43,12 +43,17 @@ export interface PlayerState {
 }
 
 export type BallStateKind = "held" | "loose" | "flight";
+export type BallFlightKind = "pass" | "shot" | "loose";
 
 export interface BallState {
 	position: Vec3;
 	velocity: Vec3;
 	state: BallStateKind;
 	carrier_id: string | null;
+	dead: boolean;
+	visible: boolean;
+	last_touch_player_id: string | null;
+	flight_kind: BallFlightKind | null;
 }
 
 export interface KeepState {
@@ -62,6 +67,8 @@ export interface PossessionState {
 	player_id: string;
 	seconds_remaining: number;
 	steps_remaining: number;
+	seconds_elapsed: number;
+	steps_taken: number;
 }
 
 export interface ScoreState {
@@ -73,7 +80,17 @@ export type MatchEventKind =
 	| "action_selected"
 	| "action_completed"
 	| "action_interrupted"
-	| "decision_unavailable";
+	| "decision_unavailable"
+	| "pass"
+	| "catch"
+	| "shot"
+	| "shot_miss"
+	| "turnover"
+	| "score"
+	| "spout"
+	| "foul"
+	| "possession"
+	| "ball_loose";
 
 export interface MatchEvent {
 	kind: MatchEventKind;
@@ -82,6 +99,11 @@ export interface MatchEvent {
 	player_id: string;
 	action: PlayerAction | null;
 	detail: string | null;
+	team_id: string | null;
+	points: 1 | 2 | null;
+	outcome: string | null;
+	target_player_id: string | null;
+	cause: string | null;
 }
 
 export type SessionStatus = "running" | "paused";

@@ -40,11 +40,78 @@ KEEP_LANE_CLEARANCE_M: Final[float] = 1.1
 COLLAR_CLEARANCE_M: Final[float] = 0.08
 PITCH_CLEARANCE_M: Final[float] = 0.2
 
-# Prototype starting presentation value, not a calibration target.
-BALL_HELD_HEIGHT_M: Final[float] = 1.0
+# TDD Rev 1.0, sections 4.1, 5.1 and 8.4: ball, hands and Window geometry.
+BALL_DIAMETER_M: Final[float] = 0.18
+BALL_RADIUS_M: Final[float] = BALL_DIAMETER_M / 2.0
+BALL_GRAVITY_MPS2: Final[float] = 9.81
+BALL_HELD_HEIGHT_M: Final[float] = 1.7
+BALL_RELEASE_HEIGHT_M: Final[float] = 1.7
+WINDOW_WIDTH_M: Final[float] = 0.45
+WINDOW_HEIGHT_M: Final[float] = 0.60
+WINDOW_SILL_M: Final[float] = 1.20
+THROAT_DEPTH_M: Final[float] = 0.30
+KEEP_ROOF_HEIGHT_M: Final[float] = 2.0
+KEEP_HALO_HEIGHT_M: Final[float] = 2.2
+COPING_HEIGHT_M: Final[float] = 0.90
+SPOUT_SPEED_MPS: Final[float] = 1.5
+SPOUT_TRANSIT_S: Final[float] = 1.5
+BALL_COR: Final[float] = 0.58  # TDD Rev 1.0, section 5: 0.58 +/- 0.04
+# Reference rolling decelerations from the positional engine. The Spout roll is
+# deliberately lower so its 1.5 m/s ejection travels beyond the 3 m requirement.
+GROUND_DECEL_MPS2: Final[float] = 1.5
+SPOUT_DECEL_MPS2: Final[float] = 0.32
+
+# Small, uncalibrated live-prototype movement/contact values. These are engine
+# knobs, not TDD section 14 calibration targets.
+OFFBALL_SPEED_MPS: Final[float] = 4.5
+CATCH_REACH_M: Final[float] = 0.80
+CATCH_MIN_HEIGHT_M: Final[float] = 0.20
+CATCH_MAX_HEIGHT_M: Final[float] = 2.40
+PASS_SPEED_MPS: Final[float] = 12.0
+# TDD Rev 1.0, section 8.3: typical release speed by distance.
+SHOT_SPEED_TABLE_M_MPS: Final[tuple[tuple[float, float], ...]] = (
+    (4.0, 10.0),
+    (8.0, 14.0),
+    (12.0, 15.0),
+    (16.0, 16.0),
+)
+PASS_EXECUTION_YAW_DEG: Final[float] = 0.35
+PASS_EXECUTION_PITCH_DEG: Final[float] = 0.25
+SHOT_EXECUTION_YAW_DEG: Final[float] = 0.45
+SHOT_EXECUTION_PITCH_DEG: Final[float] = 0.35
+SHOT_EXECUTION_SPEED_FRAC: Final[float] = 0.01
+PICKUP_DELAY_S: Final[float] = 0.12
 
 __all__ = [
+    "BALL_COR",
+    "BALL_DIAMETER_M",
+    "BALL_GRAVITY_MPS2",
     "BALL_HELD_HEIGHT_M",
+    "BALL_RADIUS_M",
+    "BALL_RELEASE_HEIGHT_M",
+    "CATCH_MAX_HEIGHT_M",
+    "CATCH_MIN_HEIGHT_M",
+    "CATCH_REACH_M",
+    "COPING_HEIGHT_M",
+    "GROUND_DECEL_MPS2",
+    "KEEP_HALO_HEIGHT_M",
+    "KEEP_ROOF_HEIGHT_M",
+    "OFFBALL_SPEED_MPS",
+    "PASS_EXECUTION_PITCH_DEG",
+    "PASS_EXECUTION_YAW_DEG",
+    "PASS_SPEED_MPS",
+    "PICKUP_DELAY_S",
+    "SHOT_EXECUTION_PITCH_DEG",
+    "SHOT_EXECUTION_SPEED_FRAC",
+    "SHOT_EXECUTION_YAW_DEG",
+    "SHOT_SPEED_TABLE_M_MPS",
+    "SPOUT_DECEL_MPS2",
+    "SPOUT_SPEED_MPS",
+    "SPOUT_TRANSIT_S",
+    "THROAT_DEPTH_M",
+    "WINDOW_HEIGHT_M",
+    "WINDOW_SILL_M",
+    "WINDOW_WIDTH_M",
     "CARRY_SPEED_MPS",
     "DEFAULT_ROTATION_RPM",
     "FIXED_STEP_S",

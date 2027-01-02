@@ -49,6 +49,16 @@ MatchEventKind = Literal[
     "action_completed",
     "action_interrupted",
     "decision_unavailable",
+    "pass",
+    "catch",
+    "shot",
+    "shot_miss",
+    "turnover",
+    "score",
+    "spout",
+    "foul",
+    "possession",
+    "ball_loose",
 ]
 
 
@@ -61,6 +71,13 @@ class MatchEvent(ValueModel):
     player_id: str = Field(min_length=1)
     action: PlayerAction | None = None
     detail: str | None = None
+    # Optional resolved outcome metadata keeps the original event shape valid
+    # for Sequence 2/3 clients while giving the Sequence 4 HUD enough context.
+    team_id: str | None = Field(default=None, min_length=1)
+    points: int | None = Field(default=None, ge=1, le=2)
+    outcome: str | None = None
+    target_player_id: str | None = Field(default=None, min_length=1)
+    cause: str | None = None
 
 
 class MatchSnapshot(ValueModel):

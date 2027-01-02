@@ -58,6 +58,10 @@ function makeSnapshot(
 			velocity: { x: 0, y: 0, z: 0 },
 			state: "loose",
 			carrier_id: null,
+			dead: false,
+			visible: true,
+			last_touch_player_id: null,
+			flight_kind: "loose",
 		},
 		keep: {
 			position: { x: 0, y: 0 },

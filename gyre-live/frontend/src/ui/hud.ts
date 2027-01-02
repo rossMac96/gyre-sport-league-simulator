@@ -4,6 +4,7 @@ import type {
 	MatchEvent,
 	MatchSnapshot,
 	PlayerAction,
+	PossessionState,
 } from "../wire/types";
 
 export interface SessionHud {
@@ -42,12 +43,51 @@ function actionLabel(action: PlayerAction): string {
 	}
 }
 
+/** Format only metadata present on a resolved event; never infer an outcome. */
+export function formatMatchEvent(event: MatchEvent): string {
+	const parts = [`${event.kind}: ${event.player_id}`];
+	const teamId = event.team_id ?? null;
+	const points = event.points ?? null;
+	const outcome = event.outcome ?? null;
+	const targetPlayerId = event.target_player_id ?? null;
+	const cause = event.cause ?? null;
+	if (teamId !== null) {
+		parts.push(`team ${teamId}`);
+	}
+	if (points !== null) {
+		parts.push(`${points} ${points === 1 ? "point" : "points"}`);
+	}
+	if (outcome !== null) {
+		parts.push(`outcome: ${outcome}`);
+	}
+	if (targetPlayerId !== null) {
+		parts.push(`target: ${targetPlayerId}`);
+	}
+	if (cause !== null) {
+		parts.push(`cause: ${cause}`);
+	}
+	if (event.action !== null && event.action !== undefined) {
+		parts.push(actionLabel(event.action));
+	}
+	if (event.detail !== null && event.detail !== undefined) {
+		parts.push(event.detail);
+	}
+	return parts.join(" / ");
+}
+
+export function formatPossession(possession: PossessionState | null): string {
+	if (possession === null) {
+		return "None";
+	}
+	const secondsElapsed = possession.seconds_elapsed ?? 0;
+	const stepsTaken = possession.steps_taken ?? 0;
+	return `${possession.player_id} (remaining ${possession.seconds_remaining.toFixed(2)}s / ${possession.steps_remaining} steps; elapsed ${secondsElapsed.toFixed(2)}s / ${stepsTaken} steps taken)`;
+}
+
 function latestCue(snapshot: MatchSnapshot): string {
 	const event: MatchEvent | undefined = snapshot.events.at(-1);
 	if (event !== undefined) {
-		const action = event.action === null ? "" : ` / ${actionLabel(event.action)}`;
-		const detail = event.detail === null ? "" : ` / ${event.detail}`;
-		return `${event.kind}: ${event.player_id}${action}${detail}`;
+		return formatMatchEvent(event);
 	}
 	const carrier = snapshot.players.find(
 		(player) => player.id === snapshot.possession?.player_id,
@@ -138,10 +178,7 @@ export function createSessionHud(root: HTMLElement): SessionHud {
 		tick.value.textContent = String(snapshot.tick);
 		time.value.textContent = `${snapshot.time_s.toFixed(2)} s`;
 		score.value.textContent = `Home ${snapshot.score.home} - Away ${snapshot.score.away}`;
-		possession.value.textContent =
-			snapshot.possession === null
-				? "None"
-				: `${snapshot.possession.player_id} (${snapshot.possession.seconds_remaining.toFixed(2)}s / ${snapshot.possession.steps_remaining} steps)`;
+		possession.value.textContent = formatPossession(snapshot.possession);
 		speed.value.textContent = `${snapshot.speed}x`;
 		cue.value.textContent = latestCue(snapshot);
 		// Only replace the input when the authoritative speed changes. In

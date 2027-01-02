@@ -19,6 +19,13 @@ class BallState(ValueModel):
     velocity: Vec3 = Field(default_factory=lambda: Vec3(x=0.0, y=0.0, z=0.0))
     state: Literal["held", "loose", "flight"] = "held"
     carrier_id: str | None = Field(default=None, min_length=1)
+    # Sequence 4 adds resolved presentation/ownership context without changing
+    # the original three ball states. A scored ball remains ``flight`` while
+    # ``dead`` is true and ``visible`` is false during Keep/Spout transit.
+    dead: bool = False
+    visible: bool = True
+    last_touch_player_id: str | None = Field(default=None, min_length=1)
+    flight_kind: Literal["pass", "shot", "loose"] | None = None
 
 
 __all__ = ["BallState"]

@@ -25,6 +25,9 @@ export class BallView {
 	}
 
 	update(ball: BallState): void {
+		// Copy the resolved transform even while hidden so a later snapshot can
+		// reveal it without interpolation. Dead balls never get a local trajectory.
 		this.group.position.set(...pitchToThree(ball.position));
+		this.group.visible = ball.visible !== false && ball.dead !== true;
 	}
 }
