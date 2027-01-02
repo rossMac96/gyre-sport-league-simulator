@@ -106,6 +106,7 @@ export function createSessionHud(root: HTMLElement): SessionHud {
 	root.append(panel);
 
 	let snapshot: MatchSnapshot | null = null;
+	let lastSnapshotSpeed: number | null = null;
 	let connectionState: SnapshotConnectionState = "connecting";
 	let commandHandler: ((command: CanonicalSessionCommand) => void) | null = null;
 
@@ -125,6 +126,7 @@ export function createSessionHud(root: HTMLElement): SessionHud {
 		speedInput.disabled = !ready;
 		speedButton.disabled = !ready;
 		if (snapshot === null) {
+			lastSnapshotSpeed = null;
 			tick.value.textContent = "--";
 			time.value.textContent = "--";
 			score.value.textContent = "--";
@@ -142,10 +144,13 @@ export function createSessionHud(root: HTMLElement): SessionHud {
 				: `${snapshot.possession.player_id} (${snapshot.possession.seconds_remaining.toFixed(2)}s / ${snapshot.possession.steps_remaining} steps)`;
 		speed.value.textContent = `${snapshot.speed}x`;
 		cue.value.textContent = latestCue(snapshot);
-		// Do not overwrite a multiplier while the local user is editing it.
-		if (document.activeElement !== speedInput) {
+		// Only replace the input when the authoritative speed changes. In
+		// particular, clicking Set speed blurs the input before the click event;
+		// an unchanged snapshot must not erase the draft during that transition.
+		if (document.activeElement !== speedInput && snapshot.speed !== lastSnapshotSpeed) {
 			speedInput.value = String(snapshot.speed);
 		}
+		lastSnapshotSpeed = snapshot.speed;
 	}
 
 	pauseButton.addEventListener("click", () => commandHandler?.({ kind: "pause" }));
